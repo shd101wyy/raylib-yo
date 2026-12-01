@@ -20,7 +20,7 @@ That records it in your `yo.toml` and pins the resolved commit in `yo.lock`:
 
 ```toml
 [dependencies]
-raylib-yo = { git = "https://github.com/shd101wyy/raylib-yo", version = "^0.0.8" }
+raylib-yo = { git = "https://github.com/shd101wyy/raylib-yo", version = "^0.0.9" }
 ```
 
 Import it by package name — no paths:
