@@ -34,10 +34,13 @@ raylib itself is a **system** library, so link it in `build.yo`:
 ```rust
 build :: import("std/build");
 
-raylib :: build.system_library({ name : "raylib" });
+raylib :: build.system_library(.{ name : "raylib" });
 
-exe :: build.executable({ name : "my_app", root : "./src/main.yo" });
+exe :: build.executable(.{ name : "my_app", root : "./src/main.yo" });
 exe.link(raylib);
+
+install :: build.step("install", "Build all artifacts");
+install.depend_on(exe);
 ```
 
 Then build:
