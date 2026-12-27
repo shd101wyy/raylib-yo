@@ -4,8 +4,6 @@
 // bindings adopt them and bind them to the C struct names from raylib.h, so
 // by-value parameters match the header's prototypes (0.2.30 extern structs).
 
-pragma(Pragma.AllowUnsafe);
-
 Color :: struct(r : u8, g : u8, b : u8, a : u8);
 Vector2 :: struct(x : f32, y : f32);
 Vector3 :: struct(x : f32, y : f32, z : f32);
