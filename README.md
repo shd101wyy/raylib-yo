@@ -20,7 +20,7 @@ That records it in your `yo.toml` and pins the resolved commit in `yo.lock`:
 
 ```toml
 [dependencies]
-raylib-yo = { git = "https://github.com/shd101wyy/raylib-yo", version = "^0.0.9" }
+raylib-yo = { git = "https://github.com/shd101wyy/raylib-yo", version = "^0.0.10" }
 ```
 
 Import it by package name — no paths:
@@ -67,11 +67,8 @@ fresh clone run `yo install` once.
   BeginDrawing, EndDrawing, ClearBackground, DrawText,
   RAYWHITE, DARKGRAY } :: import("raylib-yo");
 
-// raylib's functions are extern "c", so every call site has to be
-// audit-capable. `pragma` grants the file the privilege; `unsafe(...)` marks
-// the individual calls.
-pragma(Pragma.AllowUnsafe);
-
+// raylib's functions are extern "c", so every call is written inside
+// `unsafe(...)`.
 main :: (fn() -> unit)({
   unsafe(InitWindow(i32(800), i32(450), "Hello Raylib from Yo!"));
   unsafe(SetTargetFPS(i32(60)));

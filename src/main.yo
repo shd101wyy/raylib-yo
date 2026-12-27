@@ -11,8 +11,6 @@
   DARKGRAY
 } :: import("./lib");
 
-pragma(Pragma.AllowUnsafe);
-
 main :: (fn() -> unit)({
   unsafe(InitWindow(i32(800), i32(450), "raylib-yo - Hello Raylib!"));
   unsafe(SetTargetFPS(i32(60)));
